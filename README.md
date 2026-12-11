@@ -1,5 +1,9 @@
 # Tank ONO – Home Assistant Integration
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ValleBL/Tank-ONO-HACS/main/custom_components/tank_ono/brand/logo.png" alt="Tank ONO logo" width="125">
+</p>
+
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 [![Add repository to HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ValleBL&repository=Tank-ONO-HACS&category=integration)
 [![Add integration to my Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start?domain=tank_ono)
