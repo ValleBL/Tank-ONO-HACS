@@ -4,6 +4,8 @@
   <img src="https://raw.githubusercontent.com/ValleBL/Tank-ONO-HACS/main/custom_components/tank_ono/brand/logo.png" alt="Tank ONO logo" width="125">
 </p>
 
+[![Validate](https://github.com/ValleBL/Tank-ONO-HACS/actions/workflows/validate.yaml/badge.svg)](https://github.com/ValleBL/Tank-ONO-HACS/actions/workflows/validate.yaml)
+[![hassfest](https://github.com/ValleBL/Tank-ONO-HACS/actions/workflows/hassfest.yaml/badge.svg)](https://github.com/ValleBL/Tank-ONO-HACS/actions/workflows/hassfest.yaml)
 [![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 [![Add repository to HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ValleBL&repository=Tank-ONO-HACS&category=integration)
 [![Add integration to my Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start?domain=tank_ono)
@@ -49,6 +51,7 @@ This integration crawls a public website rather than using an official API. Tank
 
 Each selected product creates one sensor per selected currency (CZK and/or EUR). The sensor state is the numeric price and the unit indicates the currency.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation via HACS
 
 1. Open HACS.
@@ -59,6 +62,9 @@ Each selected product creates one sensor per selected currency (CZK and/or EUR).
 6. Restart Home Assistant.
 7. Use the button at the top of this README, or go to **Settings → Devices & services → Add integration**.
 8. Search for **Tank ONO** and select the products you want.
+<!-- ha-marketplace:exclude-end -->
+
+After installation and a restart, add **Tank ONO** under **Settings → Devices & services → Add integration** and select the products you want.
 
 ## Configuration
 

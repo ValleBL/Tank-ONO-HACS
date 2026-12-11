@@ -1,10 +1,16 @@
 {
   "domain": "tank_ono",
   "name": "Tank ONO",
+  "categories": [
+    "local_services"
+  ],
   "codeowners": [
     "@ValleBL"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "documentation": "https://github.com/ValleBL/Tank-ONO-HACS",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/ValleBL/Tank-ONO-HACS/issues",
