@@ -3,32 +3,32 @@
     "step": {
       "user": {
         "title": "Tank ONO",
-        "description": "Select the products to import and set how often the ONO price page is checked. The polling interval must be at least 3,600 seconds (one hour). Frequent crawling may cause the ONO website to block access from your Home Assistant server. Use this integration responsibly.",
+        "description": "Select the products to import and set the polling interval. Choose a whole number of hours from 1 to 24. The default is 1 hour. This integration crawls the public ONO website, not an official API. Frequent or unwanted requests may cause ONO to block access from your Home Assistant server.",
         "data": {
           "fuels": "Products to import",
-          "scan_interval": "Polling interval (seconds)"
+          "scan_interval": "Polling interval (hours)"
         }
       }
     },
     "error": {
       "no_fuels": "Select at least one product.",
-      "interval_too_short": "The polling interval cannot be shorter than 3,600 seconds (one hour)."
+      "invalid_interval": "Choose a polling interval between 1 and 24 whole hours."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Tank ONO options",
-        "description": "Choose the products to import and configure the polling interval. The minimum is 3,600 seconds (one hour). Frequent crawling may cause the ONO website to block access from your Home Assistant server. Use this integration responsibly.",
+        "description": "Select the products to import and set the polling interval. Choose a whole number of hours from 1 to 24. The default is 1 hour. This integration crawls the public ONO website, not an official API. Frequent or unwanted requests may cause ONO to block access from your Home Assistant server.",
         "data": {
           "fuels": "Products to import",
-          "scan_interval": "Polling interval (seconds)"
+          "scan_interval": "Polling interval (hours)"
         }
       }
     },
     "error": {
       "no_fuels": "Select at least one product.",
-      "interval_too_short": "The polling interval cannot be shorter than 3,600 seconds (one hour)."
+      "invalid_interval": "Choose a polling interval between 1 and 24 whole hours."
     }
   },
   "entity": {
