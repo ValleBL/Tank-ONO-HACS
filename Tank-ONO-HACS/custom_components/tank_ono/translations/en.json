@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tank ONO",
+        "description": "Select the products to import and set how often the ONO price page is checked. The polling interval must be at least 3,600 seconds (one hour). Frequent crawling may cause the ONO website to block access from your Home Assistant server. Use this integration responsibly.",
+        "data": {
+          "fuels": "Products to import",
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "no_fuels": "Select at least one product.",
+      "interval_too_short": "The polling interval cannot be shorter than 3,600 seconds (one hour)."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tank ONO options",
+        "description": "Choose the products to import and configure the polling interval. The minimum is 3,600 seconds (one hour). Frequent crawling may cause the ONO website to block access from your Home Assistant server. Use this integration responsibly.",
+        "data": {
+          "fuels": "Products to import",
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "no_fuels": "Select at least one product.",
+      "interval_too_short": "The polling interval cannot be shorter than 3,600 seconds (one hour)."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "natural_95_czk": {
+        "name": "Natural 95 (CZK)"
+      },
+      "natural_95_eur": {
+        "name": "Natural 95 (EUR)"
+      },
+      "natural_95_plus_czk": {
+        "name": "Natural 95+ (CZK)"
+      },
+      "natural_95_plus_eur": {
+        "name": "Natural 95+ (EUR)"
+      },
+      "natural_98_czk": {
+        "name": "Natural 98 (CZK)"
+      },
+      "natural_98_eur": {
+        "name": "Natural 98 (EUR)"
+      },
+      "diesel_czk": {
+        "name": "Diesel (CZK)"
+      },
+      "diesel_eur": {
+        "name": "Diesel (EUR)"
+      },
+      "diesel_plus_czk": {
+        "name": "Diesel+ (CZK)"
+      },
+      "diesel_plus_eur": {
+        "name": "Diesel+ (EUR)"
+      },
+      "lpg_czk": {
+        "name": "LPG (CZK)"
+      },
+      "lpg_eur": {
+        "name": "LPG (EUR)"
+      },
+      "adblue_czk": {
+        "name": "AdBlue (CZK)"
+      },
+      "adblue_eur": {
+        "name": "AdBlue (EUR)"
+      },
+      "om_czk": {
+        "name": "OM (CZK)"
+      },
+      "om_eur": {
+        "name": "OM (EUR)"
+      },
+      "nm_czk": {
+        "name": "NM (CZK)"
+      },
+      "nm_eur": {
+        "name": "NM (EUR)"
+      }
+    }
+  }
+}

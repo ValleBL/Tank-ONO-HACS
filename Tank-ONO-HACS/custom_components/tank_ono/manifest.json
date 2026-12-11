@@ -1,0 +1,15 @@
+{
+  "domain": "tank_ono",
+  "name": "Tank ONO",
+  "codeowners": [
+    "@ValleBL"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/ValleBL/Tank-ONO-HACS",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/ValleBL/Tank-ONO-HACS/issues",
+  "requirements": [
+    "beautifulsoup4>=4.12.3"
+  ],
+  "version": "1.1.1"
+}
