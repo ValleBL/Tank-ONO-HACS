@@ -84,8 +84,11 @@ class TankOnoPriceSensor(
     ) -> None:
         super().__init__(coordinator)
         self.entity_description = description
+        object_id = f"tank_ono_{description.fuel_id}"
         if show_currency:
             self._attr_name = f"{description.name} ({description.currency.upper()})"
+            object_id = f"{object_id}_{description.currency}"
+        self.entity_id = f"sensor.{object_id}"
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"
         self._attr_has_entity_name = True
         self._attr_device_info = DeviceInfo(

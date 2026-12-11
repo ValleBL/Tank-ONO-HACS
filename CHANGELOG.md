@@ -3,6 +3,11 @@
 This project follows [Semantic Versioning](https://semver.org/) and the
 [Keep a Changelog](https://keepachangelog.com/) format.
 
+## [1.2.1] - 2026-12-11
+
+### Fixed
+- Entity IDs of "+" products are now unique and readable (`sensor.tank_ono_diesel_plus` instead of `sensor.tank_ono_diesel_2`). Only newly created entities are affected.
+
 ## [1.2.0] - 2026-12-11
 
 ### Added
