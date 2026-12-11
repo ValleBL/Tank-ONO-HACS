@@ -10,8 +10,9 @@ from homeassistant.core import callback
 from homeassistant.helpers import selector
 
 from .const import (
-    CONF_FUELS, CONF_SCAN_INTERVAL, DEFAULT_FUELS, DEFAULT_SCAN_INTERVAL,
-    DOMAIN, FUEL_TYPES, MAX_SCAN_INTERVAL, MIN_SCAN_INTERVAL, SCAN_INTERVAL_STEP,
+    CONF_CURRENCIES, CONF_FUELS, CONF_SCAN_INTERVAL, CURRENCIES,
+    DEFAULT_CURRENCIES, DEFAULT_FUELS, DEFAULT_SCAN_INTERVAL,
+    DOMAIN, FUEL_TYPES, SCAN_INTERVAL_STEP,
 )
 
 
@@ -22,6 +23,20 @@ def _fuel_selector() -> selector.SelectSelector:
             options=[
                 selector.SelectOptionDict(value=fuel_id, label=data["label"])
                 for fuel_id, data in FUEL_TYPES.items()
+            ],
+            multiple=True,
+            mode=selector.SelectSelectorMode.LIST,
+        )
+    )
+
+
+def _currency_selector() -> selector.SelectSelector:
+    """Create the multi-select selector for the price currencies."""
+    return selector.SelectSelector(
+        selector.SelectSelectorConfig(
+            options=[
+                selector.SelectOptionDict(value=currency, label=currency.upper())
+                for currency in CURRENCIES
             ],
             multiple=True,
             mode=selector.SelectSelectorMode.LIST,
@@ -41,17 +56,39 @@ def _scan_interval_selector() -> selector.NumberSelector:
     )
 
 
-def _schema(fuels: list[str], scan_interval_seconds: int) -> vol.Schema:
+def _schema(
+    fuels: list[str], currencies: list[str], scan_interval_seconds: int
+) -> vol.Schema:
     """Build the shared setup/options schema; store the interval in seconds."""
     default_hours = scan_interval_seconds // SCAN_INTERVAL_STEP
     return vol.Schema({
         vol.Required(CONF_FUELS, default=fuels): _fuel_selector(),
+        vol.Required(CONF_CURRENCIES, default=currencies): _currency_selector(),
         vol.Required(CONF_SCAN_INTERVAL, default=default_hours): vol.All(
             _scan_interval_selector(),
             vol.Coerce(int),
             vol.Range(min=1, max=24),
         ),
     })
+
+
+def _validate(user_input: dict[str, Any]) -> str | None:
+    """Return an error key for invalid input, or None if it is valid."""
+    if not user_input[CONF_FUELS]:
+        return "no_fuels"
+    if not user_input[CONF_CURRENCIES]:
+        return "no_currencies"
+    if not 1 <= user_input[CONF_SCAN_INTERVAL] <= 24:
+        return "invalid_interval"
+    return None
+
+
+def _to_options(user_input: dict[str, Any]) -> dict[str, Any]:
+    """Convert form input (interval in hours) to stored options (seconds)."""
+    return {
+        **user_input,
+        CONF_SCAN_INTERVAL: user_input[CONF_SCAN_INTERVAL] * SCAN_INTERVAL_STEP,
+    }
 
 
 class TankOnoConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -62,28 +99,20 @@ class TankOnoConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> config_entries.ConfigFlowResult:
-        """Configure products and the polling interval."""
-        if user_input is not None:
-            if not user_input[CONF_FUELS]:
-                return self.async_show_form(
-                    step_id="user",
-                    data_schema=_schema(list(DEFAULT_FUELS), DEFAULT_SCAN_INTERVAL),
-                    errors={"base": "no_fuels"},
-                )
-            hours = user_input[CONF_SCAN_INTERVAL]
-            if not 1 <= hours <= 24:
-                return self.async_show_form(
-                    step_id="user",
-                    data_schema=_schema(list(DEFAULT_FUELS), DEFAULT_SCAN_INTERVAL),
-                    errors={"base": "invalid_interval"},
-                )
-            options = {**user_input, CONF_SCAN_INTERVAL: hours * SCAN_INTERVAL_STEP}
-            return self.async_create_entry(title="Tank ONO", data={}, options=options)
-
-        return self.async_show_form(
-            step_id="user",
-            data_schema=_schema(list(DEFAULT_FUELS), DEFAULT_SCAN_INTERVAL),
+        """Configure products, currencies and the polling interval."""
+        schema = _schema(
+            list(DEFAULT_FUELS), list(DEFAULT_CURRENCIES), DEFAULT_SCAN_INTERVAL
         )
+        if user_input is not None:
+            if error := _validate(user_input):
+                return self.async_show_form(
+                    step_id="user", data_schema=schema, errors={"base": error}
+                )
+            return self.async_create_entry(
+                title="Tank ONO", data={}, options=_to_options(user_input)
+            )
+
+        return self.async_show_form(step_id="user", data_schema=schema)
 
     @staticmethod
     @callback
@@ -93,30 +122,22 @@ class TankOnoConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 class TankOnoOptionsFlow(OptionsFlow):
-    """Allow users to change imported products and polling interval."""
+    """Allow users to change products, currencies and polling interval."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> config_entries.ConfigFlowResult:
-        """Manage selected products and polling interval."""
-        current_fuels = self.config_entry.options.get(CONF_FUELS, list(DEFAULT_FUELS))
-        current_interval = self.config_entry.options.get(
-            CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
+        """Manage selected products, currencies and polling interval."""
+        options = self.config_entry.options
+        schema = _schema(
+            options.get(CONF_FUELS, list(DEFAULT_FUELS)),
+            options.get(CONF_CURRENCIES, list(DEFAULT_CURRENCIES)),
+            options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
         )
         if user_input is not None:
-            if not user_input[CONF_FUELS]:
+            if error := _validate(user_input):
                 return self.async_show_form(
-                    step_id="init", data_schema=_schema(current_fuels, current_interval),
-                    errors={"base": "no_fuels"},
+                    step_id="init", data_schema=schema, errors={"base": error}
                 )
-            hours = user_input[CONF_SCAN_INTERVAL]
-            if not 1 <= hours <= 24:
-                return self.async_show_form(
-                    step_id="init", data_schema=_schema(current_fuels, current_interval),
-                    errors={"base": "invalid_interval"},
-                )
-            options = {**user_input, CONF_SCAN_INTERVAL: hours * SCAN_INTERVAL_STEP}
-            return self.async_create_entry(title="", data=options)
-        return self.async_show_form(
-            step_id="init", data_schema=_schema(current_fuels, current_interval)
-        )
+            return self.async_create_entry(title="", data=_to_options(user_input))
+        return self.async_show_form(step_id="init", data_schema=schema)

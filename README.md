@@ -20,7 +20,8 @@ The integration does **not** use an API. It retrieves the public HTML page and p
 - Default polling interval: **1 hour**
 - Minimum polling interval: **1 hour**; maximum: **24 hours**
 - One shared HTTP request per polling cycle for all sensors
-- CZK and EUR sensors for each selected product
+- Selectable currencies (CZK, EUR or both); the currency is omitted from the entity name if only one is selected
+- Gas station icon (`mdi:gas-station`) on all sensors
 - Retains the last successful coordinator data if a later refresh fails
 - No API key or account required
 
@@ -42,7 +43,7 @@ This integration crawls a public website rather than using an official API. Tank
 - OM
 - NM
 
-Each selected product creates two sensors, one for CZK and one for EUR. The sensor state is the numeric price and the unit indicates the currency.
+Each selected product creates one sensor per selected currency (CZK and/or EUR). The sensor state is the numeric price and the unit indicates the currency.
 
 ## Installation via HACS
 
@@ -57,7 +58,7 @@ Each selected product creates two sensors, one for CZK and one for EUR. The sens
 
 ## Configuration
 
-The initial setup and the integration options provide a multi-select list and a polling interval field. At least one product must be selected. The polling interval is configured in whole hours from **1 to 24** (default: **1 hour**).
+The initial setup and the integration options provide a product multi-select list, a currency multi-select list (CZK, EUR) and a polling interval field. At least one product and one currency must be selected. The polling interval is configured in whole hours from **1 to 24** (default: **1 hour**).
 
 To change the selection or interval later:
 
@@ -70,7 +71,9 @@ Home Assistant reloads the integration after the options are saved.
 
 ## Entities
 
-Example entity IDs:
+If both currencies are selected, entity names end with the currency (e.g. `Natural 95 (CZK)`). With only one currency the suffix is omitted (e.g. `Natural 95`). The entity ID of existing entities is not renamed.
+
+Example entity IDs (both currencies):
 
 - `sensor.tank_ono_natural_95_czk`
 - `sensor.tank_ono_natural_95_eur`

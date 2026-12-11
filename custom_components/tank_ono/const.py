@@ -3,7 +3,10 @@ from typing import Final
 
 DOMAIN: Final = "tank_ono"
 CONF_FUELS: Final = "fuels"
+CONF_CURRENCIES: Final = "currencies"
 CONF_SCAN_INTERVAL: Final = "scan_interval"
+CURRENCIES: Final = ("czk", "eur")
+DEFAULT_CURRENCIES: Final = CURRENCIES
 DEFAULT_SCAN_INTERVAL: Final = 3600
 MIN_SCAN_INTERVAL: Final = 3600
 MAX_SCAN_INTERVAL: Final = 24 * 3600

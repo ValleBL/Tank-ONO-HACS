@@ -16,7 +16,10 @@ from homeassistant.helpers.update_coordinator import (
 )
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CONF_FUELS, DOMAIN, FUEL_TYPES, SOURCE_URL
+from .const import (
+    CONF_CURRENCIES, CONF_FUELS, CURRENCIES, DEFAULT_CURRENCIES, DOMAIN,
+    FUEL_TYPES, SOURCE_URL,
+)
 from .coordinator import TankOnoCoordinator
 
 
@@ -32,8 +35,8 @@ def _descriptions() -> tuple[TankOnoSensorDescription, ...]:
     return tuple(
         TankOnoSensorDescription(
             key=f"{fuel_id}_{currency}",
-            translation_key=f"{fuel_id}_{currency}",
-            name=f"{fuel['label']} ({currency.upper()})",
+            name=fuel["label"],
+            icon="mdi:gas-station",
             fuel_id=fuel_id,
             currency=currency,
             native_unit_of_measurement=currency.upper(),
@@ -41,7 +44,7 @@ def _descriptions() -> tuple[TankOnoSensorDescription, ...]:
             state_class=SensorStateClass.MEASUREMENT,
         )
         for fuel_id, fuel in FUEL_TYPES.items()
-        for currency in ("czk", "eur")
+        for currency in CURRENCIES
     )
 
 
@@ -56,10 +59,12 @@ async def async_setup_entry(
     """Set up selected price sensors."""
     coordinator: TankOnoCoordinator = hass.data[DOMAIN][entry.entry_id]
     selected = entry.options.get(CONF_FUELS, list(FUEL_TYPES))
+    currencies = entry.options.get(CONF_CURRENCIES, list(DEFAULT_CURRENCIES))
+    show_currency = len(currencies) > 1
     async_add_entities(
-        TankOnoPriceSensor(coordinator, entry, description)
+        TankOnoPriceSensor(coordinator, entry, description, show_currency)
         for description in SENSOR_DESCRIPTIONS
-        if description.fuel_id in selected
+        if description.fuel_id in selected and description.currency in currencies
     )
 
 
@@ -75,9 +80,12 @@ class TankOnoPriceSensor(
         coordinator: TankOnoCoordinator,
         entry: ConfigEntry,
         description: TankOnoSensorDescription,
+        show_currency: bool = True,
     ) -> None:
         super().__init__(coordinator)
         self.entity_description = description
+        if show_currency:
+            self._attr_name = f"{description.name} ({description.currency.upper()})"
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"
         self._attr_has_entity_name = True
         self._attr_device_info = DeviceInfo(

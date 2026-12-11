@@ -6,12 +6,14 @@
         "description": "Vyberte produkty k importu a nastavte interval aktualizace. Zvolte celý počet hodin od 1 do 24. Výchozí hodnota je 1 hodina. Tato integrace čte veřejnou webovou stránku ONO a nepoužívá oficiální API. Časté nebo nežádoucí dotazy mohou vést k tomu, že ONO zablokuje přístup z vašeho serveru Home Assistant.",
         "data": {
           "fuels": "Produkty k importu",
+          "currencies": "Měny",
           "scan_interval": "Interval aktualizace (hodiny)"
         }
       }
     },
     "error": {
       "no_fuels": "Vyberte alespoň jeden produkt.",
+      "no_currencies": "Vyberte alespoň jednu měnu.",
       "invalid_interval": "Zvolte interval aktualizace od 1 do 24 celých hodin."
     }
   },
@@ -22,71 +24,15 @@
         "description": "Vyberte produkty k importu a nastavte interval aktualizace. Zvolte celý počet hodin od 1 do 24. Výchozí hodnota je 1 hodina. Tato integrace čte veřejnou webovou stránku ONO a nepoužívá oficiální API. Časté nebo nežádoucí dotazy mohou vést k tomu, že ONO zablokuje přístup z vašeho serveru Home Assistant.",
         "data": {
           "fuels": "Produkty k importu",
+          "currencies": "Měny",
           "scan_interval": "Interval aktualizace (hodiny)"
         }
       }
     },
     "error": {
       "no_fuels": "Vyberte alespoň jeden produkt.",
+      "no_currencies": "Vyberte alespoň jednu měnu.",
       "invalid_interval": "Zvolte interval aktualizace od 1 do 24 celých hodin."
-    }
-  },
-  "entity": {
-    "sensor": {
-      "natural_95_czk": {
-        "name": "Natural 95 (CZK)"
-      },
-      "natural_95_eur": {
-        "name": "Natural 95 (EUR)"
-      },
-      "natural_95_plus_czk": {
-        "name": "Natural 95+ (CZK)"
-      },
-      "natural_95_plus_eur": {
-        "name": "Natural 95+ (EUR)"
-      },
-      "natural_98_czk": {
-        "name": "Natural 98 (CZK)"
-      },
-      "natural_98_eur": {
-        "name": "Natural 98 (EUR)"
-      },
-      "diesel_czk": {
-        "name": "Diesel (CZK)"
-      },
-      "diesel_eur": {
-        "name": "Diesel (EUR)"
-      },
-      "diesel_plus_czk": {
-        "name": "Diesel+ (CZK)"
-      },
-      "diesel_plus_eur": {
-        "name": "Diesel+ (EUR)"
-      },
-      "lpg_czk": {
-        "name": "LPG (CZK)"
-      },
-      "lpg_eur": {
-        "name": "LPG (EUR)"
-      },
-      "adblue_czk": {
-        "name": "AdBlue (CZK)"
-      },
-      "adblue_eur": {
-        "name": "AdBlue (EUR)"
-      },
-      "om_czk": {
-        "name": "OM (CZK)"
-      },
-      "om_eur": {
-        "name": "OM (EUR)"
-      },
-      "nm_czk": {
-        "name": "NM (CZK)"
-      },
-      "nm_eur": {
-        "name": "NM (EUR)"
-      }
     }
   }
 }
